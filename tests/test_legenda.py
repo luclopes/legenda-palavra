@@ -269,6 +269,19 @@ class TestVideoDeVerdade(unittest.TestCase):
         self.assertEqual(list(self.pasta.rglob("*.mp4")), [self.video])
         self.assertTrue((self.pasta / "gravação.legendado.srt").exists())
 
+    def test_som_que_comeca_atrasado_atrasa_a_legenda(self) -> None:
+        self.criar()
+        atrasado = self.pasta / "atrasado.mkv"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(self.video), "-itsoffset", "1", "-i", str(self.video),
+             "-map", "0:v", "-map", "1:a", "-c", "copy", str(atrasado)],
+            check=True, stdin=subprocess.DEVNULL,
+        )  # fmt: skip
+        self.video = atrasado
+        self.assertEqual(self.rodar("--so-legenda")[0], 0)
+        srt = (self.pasta / "atrasado.legendado.srt").read_text(encoding="utf-8")
+        self.assertRegex(srt, r"^1\n00:00:(00,9|01,0)")
+
     def test_video_sem_som_ou_sem_fala(self) -> None:
         self.criar(som=False)
         codigo, tela = self.rodar()
