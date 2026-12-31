@@ -1,0 +1,36 @@
+name: Defeito
+description: Algo não funcionou
+body:
+  - type: checkboxes
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Não anexei vídeo com o rosto, a voz ou os dados de outra pessoa.
+          required: true
+  - type: textarea
+    id: comando
+    attributes:
+      label: O comando que você usou
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: saida
+    attributes:
+      label: O que apareceu na tela
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: video
+    attributes:
+      label: Como é o vídeo
+      description: A saída de "ffprobe -hide_banner SEU_VIDEO". Apague a linha "location", que diz onde ele foi gravado.
+      render: text
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema, versão do Python e do FFmpeg
+      placeholder: Windows 11, Python 3.12, FFmpeg 8.1
+    validations:
+      required: true
