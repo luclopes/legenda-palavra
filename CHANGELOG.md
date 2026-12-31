@@ -1,6 +1,6 @@
 # Mudanças
 
-## 0.1.0
+## 0.1.0 (31/12/2026)
 
 - Legenda palavra a palavra em `.mp4`, com `.ass` e `.srt`.
 - Estilos `destaque`, `revela` e `uma`; tamanho, posição, margens, cores e fonte configuráveis.
