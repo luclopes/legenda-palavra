@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+
+# Vídeo e legenda de gente de verdade nunca entram no repositório.
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.ass
+*.srt

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legenda-palavra"
+description = "Legenda palavra a palavra em vídeo, em português, no seu próprio computador."
+readme = "README.md"
+license = "MIT AND OFL-1.1"
+license-files = ["LICENSE", "src/legenda_palavra/fontes/Montserrat-OFL.txt"]
+authors = [{ name = "Lucas Lopes" }]
+requires-python = ">=3.10"
+dependencies = [
+  "faster-whisper>=1.2.1,<2",
+  # O PyAV 19 tirou o parâmetro "metadata_errors", que o faster-whisper 1.2.1 usa para
+  # abrir o áudio: sem este limite, nenhum vídeo é lido.
+  "av>=11,<19",
+  "fonttools>=4.50,<5",
+]
+keywords = ["legenda", "subtitles", "karaoke", "reels", "whisper", "ffmpeg", "pt-br", "offline"]
+classifiers = [
+  "Environment :: Console",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/luclopes/legenda-palavra"
+
+[project.scripts]
+legenda-palavra = "legenda_palavra.cli:principal"
+
+[tool.setuptools.dynamic]
+version = { attr = "legenda_palavra.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+legenda_palavra = ["fontes/*"]
